@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Marks Table</title>
+</head>
+<body>
+
+  <h2>Student Marks Table</h2>
+
+  <!-- Search -->
+  <input id="search" placeholder="Search name" onkeyup="render()">
+
+  <!-- Minimum Marks Filter -->
+  <input id="minMarks" type="number" placeholder="Min marks" onkeyup="render()">
+
+  <!-- Sorting -->
+  <select id="sortField" onchange="render()">
+    <option value="">Sort</option>
+    <option value="name">Name</option>
+    <option value="roll">Roll</option>
+    <option value="marks">Marks</option>
+  </select>
+
+  <br><br>
+
+  <!-- Table -->
+  <table border="1" width="50%">
+    <thead>
+      <tr>
+        <th>Roll</th>
+        <th>Name</th>
+        <th>Marks</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <script>
+    const students = [
+      { roll: 1, name: "Karthik", marks: 85 },
+      { roll: 2, name: "Rahul", marks: 72 },
+      { roll: 3, name: "Meena", marks: 91 },
+      { roll: 4, name: "Sana", marks: 66 },
+    ];
+
+    function render() {
+      let search = document.getElementById("search").value.toLowerCase();
+      let minMarks = document.getElementById("minMarks").value;
+      let sortField = document.getElementById("sortField").value;
+
+      let data = students
+        .filter(s => s.name.toLowerCase().includes(search))
+        .filter(s => minMarks ? s.marks >= minMarks : true);
+
+      if (sortField) {
+        data.sort((a, b) => a[sortField] > b[sortField] ? 1 : -1);
+      }
+
+      let rows = "";
+      data.forEach(s => {
+        rows += `<tr>
+                  <td>${s.roll}</td>
+                  <td>${s.name}</td>
+                  <td>${s.marks}</td>
+                </tr>`;
+      });
+
+      document.getElementById("tableBody").innerHTML = rows;
+    }
+
+    render(); // Load initially
+  </script>
+
+</body>
+</html>
